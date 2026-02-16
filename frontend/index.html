@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Exam</title>
+
+<style>
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin:0;
+  background: linear-gradient(135deg,#e9efff,#f7f9ff);
+  color:#222;
+}
+
+/* Overlay (Start Screen) */
+#overlay {
+  position:fixed;
+  inset:0;
+  background: linear-gradient(135deg,#1e3c72,#2a5298);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  text-align:center;
+}
+
+#overlay h1 {
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+#overlay p {
+  font-size:18px;
+  opacity:0.9;
+}
+
+#startBtn {
+  margin-top:25px;
+  padding:14px 40px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:white;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+#startBtn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.4);
+}
+
+/* Timer */
+#timer {
+  position:fixed;
+  top:15px;
+  right:20px;
+  background:#111;
+  color:#00ff88;
+  padding:12px 18px;
+  font-size:22px;
+  font-weight:bold;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Alerts */
+.alert {
+  position:fixed;
+  top:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#ff416c,#ff4b2b);
+  color:white;
+  padding:15px 35px;
+  border-radius:30px;
+  font-size:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+  z-index:99999;
+  animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translate(-50%,-10px); }
+  to { opacity:1; transform:translate(-50%,0); }
+}
+
+/* Webcam */
+#webcam {
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  width:220px;
+  border-radius:15px;
+  border:4px solid #ff4b2b;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Fullscreen Lock Modal */
+#fsModal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.92);
+  color:white;
+  z-index:100000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+#fsModal h1 {
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+#fsModal p {
+  font-size:18px;
+  opacity:0.9;
+}
+
+#fsModal button {
+  margin-top:25px;
+  padding:12px 35px;
+  font-size:17px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Question Box */
+#questionBox {
+  margin:40px auto;
+  width:60%;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  text-align:center;
+}
+
+#qText {
+  font-size:24px;
+  margin-bottom:25px;
+}
+
+#questionBox button {
+  padding:12px 35px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#43e97b,#38f9d7);
+  color:#000;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+  transition:transform 0.2s;
+}
+#questionBox button:hover {
+  transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div id="timer">300</div>
+
+<div id="overlay">
+  <h1>Secure Exam</h1>
+  <p>Camera + Fullscreen Required</p>
+  <button id="startBtn">Start Exam</button>
+</div>
+
+<div id="fsModal">
+  <h1>⚠ Fullscreen Required</h1>
+  <p>Please re-enter fullscreen to continue exam</p>
+  <button onclick="reEnter()">Re-Enter Fullscreen</button>
+</div>
+
+<h2 style="padding:20px">Exam in Progress</h2>
+
+<div id="questionBox">
+  <h3 id="qText"></h3>
+  <button onclick="answer('A')">A</button>
+  <button onclick="answer('B')">B</button>
+</div>
+
+<video id="webcam" autoplay muted playsinline></video>
+
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2"></script>
+<script src="secure.js"></script>
+
+</body>
+</html>
